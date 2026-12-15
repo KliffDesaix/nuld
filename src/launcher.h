@@ -103,8 +103,8 @@ int kind_icon(int i);
 const char *kind_label(int i);
 
 // the launcher's own device and its files (lstate.c): set by main; load_config (loader) may fall back to "orbit"
-extern char homedev[8];
-extern char STATE_INI[32], NEUTRINO[40], CONFIG[32], GAMES_INI[32], RA_DIR[24], NDIR[24], LOG_TXT[24], COVERS[24];
+extern char homedev[12];
+extern char STATE_INI[32], NEUTRINO[40], CONFIG[32], GAMES_INI[32], RA_DIR[24], NDIR[24], LOG_TXT[28], COVERS[24];
 extern const char *home_dir;
 void home_paths(void);
 

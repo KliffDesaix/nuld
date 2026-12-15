@@ -134,6 +134,10 @@ msgid "%-7s not found\n"
 msgstr ""
 
 #: src/games.c
+msgid "PS1     need NULD on the USB\n"
+msgstr ""
+
+#: src/games.c
 msgid "NETWORK Neutrino's (UDPBD / UDPFS), IP %s\n"
 msgstr ""
 
@@ -343,6 +347,10 @@ msgstr ""
 
 #: src/launch.c
 msgid "ISO name too long for Neutrino: shorten it"
+msgstr ""
+
+#: src/launcher.c
+msgid "No nuld/ folder on USB, MX4SIO, iLink or HDD: retrying"
 msgstr ""
 
 #: src/launcher.c
