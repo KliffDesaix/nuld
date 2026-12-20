@@ -279,6 +279,22 @@ static void install_stub(void)
 	if (port >= 0) stub_write(port); // no memory card: no way back from a game (the launcher still works)
 }
 
+int stub_home(void) // the home moved (homemove_io.c): NULD.CNF from self_arg0 on each card; a bit per card that has it
+{
+	char cnf[160];
+	int n = snprintf(cnf, sizeof(cnf), "home = %s\n", self_arg0), ok = 0;
+	install_stub(); // the stub and its NULD.CNF on the card it goes to
+	for (int p = 0; p < 2; p++) {
+		if (mcn[p] < 0) continue;
+		stub_file(p, "/BOOT/NULD.CNF", cnf, n, 0); // the other card's too, where it has one
+		int k;
+		char *b = mc_read(p, "/BOOT/NULD.CNF", &k);
+		ok |= (b && k == n && !memcmp(b, cnf, n)) << p;
+		free(b);
+	}
+	return ok;
+}
+
 
 u8 icon_stack[0x10000] __attribute__((aligned(16)));
 void icon_thread(void *arg) // the only libmc user after the boot scan; woken by the render thread

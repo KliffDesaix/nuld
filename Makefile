@@ -12,7 +12,7 @@ IRX_FILES = iomanX fileXio sio2man mcman mcserv freepad libsd audsrv bdm bdmfs_f
 	ps2dev9 ata_bd ps2hdd_bdm ps2fs mx4sio_bd_mini iLinkman IEEE1394_bd_mini mmceman $(if $(filter launcher,$(APP)),netman smap) # the stub has the home's drivers too (homeroot.c, phase 19)
 LAUNCHER = launcher lstate config saves covers games disc sound ra selfupd wizard views home launch \
 	gfx splash torres themes logo_data iso ini settings zso lang net net_io fmcb update update_sig achievements achievements_io \
-	sources vmc cover cover_img icon combo web web_srv qrcodegen font_data ui_data exec loader_elf boot_elf $(SFX:%=sfx_%)
+	sources homemove homemove_io vmc cover cover_img icon combo web web_srv qrcodegen font_data ui_data exec loader_elf boot_elf $(SFX:%=sfx_%)
 OBJS = $(if $(filter launcher,$(APP)),$(LAUNCHER)) $(if $(filter boot,$(APP)),boot exec loader_elf) iop homeroot $(IRX_FILES:=_irx)
 EE_OBJS = $(OBJS:%=$(B)/%.o)
 EE_LIBS = $(if $(filter launcher,$(APP)),-L$(PS2SDK)/ports/lib -lwolfssl -ljpeg -lpng -lz -lnetman -lps2ip -Xlinker --wrap=open -Xlinker --wrap=read) $(if $(filter boot,$(APP)),-ldebug) -laudsrv -lcdvd -lmc -lfont -lpacket -ldma -lgraph -ldraw -lpad -lfileXio -lpatches -lc
@@ -64,6 +64,7 @@ test:
 	cd src && cc -std=gnu99 -Wall -DSELFTEST update.c -o $(T)/update && $(T)/update
 	cd src && cc -std=gnu99 -Wall -DSELFTEST fmcb.c -o $(T)/fmcb && $(T)/fmcb
 	cd src && cc -std=gnu99 -Wall -Wextra -DSELFTEST homeroot.c -o $(T)/homeroot && $(T)/homeroot
+	cd src && cc -std=gnu99 -Wall -Wextra -DSELFTEST homemove.c -o $(T)/homemove && $(T)/homemove
 	cd src && cc -std=gnu99 -Wall -DSELFTEST combo.c -o $(T)/combo && $(T)/combo
 	cd src && cc -std=gnu99 -Wall -DSELFTEST icon.c -lm -o $(T)/icon && $(T)/icon $(ICON_CHECK)
 	cd src && cc -std=gnu99 -Wall -I. -Idata -DSELFTEST -Dmain=gfx_main -c gfx.c -o $(T)/gfx_host.o && cc -std=gnu99 -Wall -I. -Idata -DSELFTEST cover.c cover_img.c $(T)/gfx_host.o data/font_data.c -ljpeg -lpng -lm -o $(T)/cover && $(T)/cover $(COVER_CHECK)

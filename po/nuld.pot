@@ -281,6 +281,102 @@ msgstr ""
 msgid "COVERS: NETWORK ERROR (%d)"
 msgstr ""
 
+#: src/homemove_io.c
+msgid "Cannot read %s"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Cannot read"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Cannot write"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Write failed (full?)"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Copy differs"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Move its .bak away, then retry"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "NULD is already on %s"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "MX4SIO and MMCE do not go together"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Could not load the %s driver"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "%s not found (FAT32 or exFAT)"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Not enough memory"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "To copy: %d files, %d MB"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Free space needed on %s: %d MB"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Not enough room on %s: %d MB needed"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Nothing was left on %s"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Stopped. NULD stays on %s as it was"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Copied and checked: %d files (%d were there)"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "%d saves that differed kept as .bak on %s"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "ERROR writing BOOT/NULD.CNF: NULD stays on %s"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "No memory card: start %s yourself"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "The copy on %s is kept"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "Some files on %s could not be deleted"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "NULD's copy on %s deleted"
+msgstr ""
+
+#: src/homemove_io.c
+msgid "VMC/ stays: the saves of the games on %s"
+msgstr ""
+
 #: src/launch.c
 msgid "Neutrino missing: copy it to the neutrino/ folder"
 msgstr ""
@@ -778,6 +874,14 @@ msgid "Cross"
 msgstr ""
 
 #: src/wizard.c
+msgid "where NULD lives (launcher.elf, nuld/). Choose another medium and press X: NULD, its settings,\ncovers, Neutrino, APPS and the games' saves (VMC/) are copied there and checked, BOOT/NULD.CNF on the\nmemory card points to it and NULD starts again from there. Nothing is deleted. POPS (PS1 games) stays\non the USB: POPStarter only reads it there"
+msgstr ""
+
+#: src/wizard.c
+msgid "NULD now runs from here and its old copy is still there. Keep it, or choose Delete and press X\ntwice: launcher.elf, nuld/, neutrino/, covers/ and APPS/ go; VMC/ stays (the saves of the games there)"
+msgstr ""
+
+#: src/wizard.c
 msgid "saved"
 msgstr ""
 
@@ -822,6 +926,22 @@ msgid "Update NULD to %s"
 msgstr ""
 
 #: src/wizard.c
+msgid "%s - X: copy NULD there"
+msgstr ""
+
+#: src/wizard.c
+msgid "X again: delete"
+msgstr ""
+
+#: src/wizard.c
+msgid "Delete"
+msgstr ""
+
+#: src/wizard.c
+msgid "Keep"
+msgstr ""
+
+#: src/wizard.c
 msgid "Settings from your phone or PC"
 msgstr ""
 
@@ -854,7 +974,27 @@ msgid "X: close"
 msgstr ""
 
 #: src/wizard.c
+msgid "Checking %s..."
+msgstr ""
+
+#: src/wizard.c
+msgid "Copying"
+msgstr ""
+
+#: src/wizard.c
+msgid "Deleting"
+msgstr ""
+
+#: src/wizard.c
+msgid "Old copy on %s"
+msgstr ""
+
+#: src/wizard.c
 msgid "Boot stub on"
+msgstr ""
+
+#: src/wizard.c
+msgid "NULD on"
 msgstr ""
 
 #: src/wizard.c
