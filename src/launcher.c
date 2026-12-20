@@ -260,13 +260,25 @@ int main(int argc, char *argv[])
 		if (stub_new) stub_new = 0, toast = 240, toast_msg = _("Boot stub installed on the memory card: BOOT/NULD.ELF");
 		static char upd_msg[96];
 		if (upd_avail == 1) upd_avail = 2, toast = 360, toast_msg = upd_msg, // #15
-			snprintf(upd_msg, sizeof(upd_msg), _("NULD %s available: START to update"), upd.version);
+			snprintf(upd_msg, sizeof(upd_msg), _("NULD %s available: START to see what's new"), upd.version);
 		static int ra_told; // phase 16: once per boot
 		if (ra_down && !ra_told) ra_told = 1, toast = 240, toast_msg = ra_down == 1 ? _("Achievements: no network") : _("Achievements: no server");
 		if (w_first && usb && booted) wiz_open(), w_first = 0, play(S_PANEL, 70); // first boot (#15)
 		static int old_told; // a moved home: the old copy is offered for deleting, once per boot until decided
-		if (!old_told && hm_old_m >= 0 && usb && booted && wiz < 0) old_told = 1, wiz_open_old(), play(S_PANEL, 70);
-		if (wiz >= 0) { // setup wizard owns the pad until ○ / Save (#15)
+		if (!old_told && hm_old_m >= 0 && usb && booted && wiz < 0 && upd_row < 0) old_told = 1, wiz_open_old(), play(S_PANEL, 70);
+		if (upd_row >= 0) { // the update notice (roadmap v1.4): Install now / Later / Don't remind me
+			if (pressed & PAD_DOWN) { if (upd_row < 2) upd_row++, play(S_MOVE, 70); else play(S_EDGE, 80); }
+			if (pressed & PAD_UP) { if (upd_row > 0) upd_row--, play(S_MOVE, 70); else play(S_EDGE, 80); }
+			if (pressed & PAD_CROSS && upd_row == 0) // the setup panel's install: its progress and its summary
+				upd_row = -1, upd_seen = 1, upd_go = 1, wiz_open(), play(S_CONFIRM, 80);
+			else if (pressed & PAD_CROSS && upd_row == 2) {
+				ini_set(&cfg, "actualizaciones", "omitir", upd.version);
+				cfg_write_req = 1, SignalSema(icon_sema); // the icon thread writes it: one writer of config.ini
+				toast = 180, toast_msg = _("Not reminded of this version");
+				upd_row = -1, upd_seen = 1, play(S_PANEL, 70);
+			} else if (pressed & (PAD_CROSS | PAD_CIRCLE | PAD_START)) upd_row = -1, upd_seen = 1, play(S_PANEL, 70);
+		} else if (wiz >= 0) { // setup wizard owns the pad until ○ / Save (#15)
+			if (upd_go && w_done >= 1 && w_job == 0) upd_go = 0, w_job = 3, SignalSema(icon_sema); // after the cards are read
 			if (w_done == 2) { // saved: NULD starts again only if the sources or the network changed
 				int c = !strcasecmp(set_get(&cfg, "video", "pantalla"), "480i"); // the menu screen applies at once
 				if (c != crt) gfx_crt(crt = c);
@@ -347,7 +359,10 @@ int main(int argc, char *argv[])
 				play(S_PANEL, 70);
 			}
 			if (pressed & PAD_SELECT) overlay ^= 1, play(S_PANEL, 70);
-			if (pressed & PAD_START && usb) wiz_open(), play(S_PANEL, 70); // setup wizard (#15)
+			if (pressed & PAD_START && usb) { // the update notice first, while there is one (roadmap v1.4); else setup (#15)
+				if (upd_notice()) upd_row = 0; else wiz_open();
+				play(S_PANEL, 70);
+			}
 			if (pressed & PAD_TRIANGLE && ncv && cv[sel].kind != K_DISC) opt = 0, opt_mc = game_mc(sel), play(S_PANEL, 70);
 			if (pressed & PAD_CROSS && ncv) {
 				const char *why = launch_problem(sel);

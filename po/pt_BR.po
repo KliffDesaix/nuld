@@ -159,6 +159,26 @@ msgid "fixed"
 msgstr "fixo"
 
 #: src/home.c
+msgid "Install now"
+msgstr "Instalar agora"
+
+#: src/home.c
+msgid "Later"
+msgstr "Mais tarde"
+
+#: src/home.c
+msgid "Don't remind me of this version"
+msgstr "Não avisar desta versão"
+
+#: src/home.c
+msgid "up to %d.%d MB"
+msgstr "até %d.%d MB"
+
+#: src/home.c
+msgid "No notes for this version"
+msgstr "Esta versão não traz notas"
+
+#: src/home.c
 msgid "COMPATIBILITY MODES (NEUTRINO -GC)"
 msgstr "MODOS DE COMPATIBILIDADE (NEUTRINO -GC)"
 
@@ -203,12 +223,16 @@ msgid "ACHIEVEMENTS"
 msgstr "CONQUISTAS"
 
 #: src/home.c
-msgid "Save"
-msgstr "Salvar"
-
-#: src/home.c
 msgid "Close"
 msgstr "Fechar"
+
+#: src/home.c
+msgid "Choose"
+msgstr "Escolher"
+
+#: src/home.c
+msgid "Save"
+msgstr "Salvar"
 
 #: src/home.c
 msgid "Change"
@@ -475,8 +499,8 @@ msgid "Boot stub installed on the memory card: BOOT/NULD.ELF"
 msgstr "Inicializador instalado no memory card: BOOT/NULD.ELF"
 
 #: src/launcher.c
-msgid "NULD %s available: START to update"
-msgstr "NULD %s disponível: START para atualizar"
+msgid "NULD %s available: START to see what's new"
+msgstr "NULD %s disponível: START para ver as novidades"
 
 #: src/launcher.c
 msgid "Achievements: no network"
@@ -485,6 +509,10 @@ msgstr "Conquistas: sem rede"
 #: src/launcher.c
 msgid "Achievements: no server"
 msgstr "Conquistas: sem servidor"
+
+#: src/launcher.c
+msgid "Not reminded of this version"
+msgstr "Esta versão não será mais avisada"
 
 #: src/launcher.c
 msgid "Setup saved"
@@ -705,6 +733,14 @@ msgstr "Procurar atualizações"
 #: src/settings.c
 msgid "si = at boot, with the network cable in, check for a new NULD version (installed with START)"
 msgstr "si = ao iniciar, com o cabo de rede, ver se há uma versão nova do NULD (instala-se com START)"
+
+#: src/settings.c
+msgid "Skipped version"
+msgstr "Versão ignorada"
+
+#: src/settings.c
+msgid "a version not to be told about (set by \"Don't remind me of this version\"); empty = tell about every one"
+msgstr "uma versão da qual não avisar (definida por \"Não avisar desta versão\"); vazio = avisar de todas"
 
 #: src/settings.c
 msgid "RetroAchievements: si = ask the home xeRAbora client whether the game has achievements (with the\nnetwork cable in), no = no achievements at all"

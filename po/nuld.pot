@@ -158,6 +158,26 @@ msgid "fixed"
 msgstr ""
 
 #: src/home.c
+msgid "Install now"
+msgstr ""
+
+#: src/home.c
+msgid "Later"
+msgstr ""
+
+#: src/home.c
+msgid "Don't remind me of this version"
+msgstr ""
+
+#: src/home.c
+msgid "up to %d.%d MB"
+msgstr ""
+
+#: src/home.c
+msgid "No notes for this version"
+msgstr ""
+
+#: src/home.c
 msgid "COMPATIBILITY MODES (NEUTRINO -GC)"
 msgstr ""
 
@@ -202,11 +222,15 @@ msgid "ACHIEVEMENTS"
 msgstr ""
 
 #: src/home.c
-msgid "Save"
+msgid "Close"
 msgstr ""
 
 #: src/home.c
-msgid "Close"
+msgid "Choose"
+msgstr ""
+
+#: src/home.c
+msgid "Save"
 msgstr ""
 
 #: src/home.c
@@ -474,7 +498,7 @@ msgid "Boot stub installed on the memory card: BOOT/NULD.ELF"
 msgstr ""
 
 #: src/launcher.c
-msgid "NULD %s available: START to update"
+msgid "NULD %s available: START to see what's new"
 msgstr ""
 
 #: src/launcher.c
@@ -483,6 +507,10 @@ msgstr ""
 
 #: src/launcher.c
 msgid "Achievements: no server"
+msgstr ""
+
+#: src/launcher.c
+msgid "Not reminded of this version"
 msgstr ""
 
 #: src/launcher.c
@@ -703,6 +731,14 @@ msgstr ""
 
 #: src/settings.c
 msgid "si = at boot, with the network cable in, check for a new NULD version (installed with START)"
+msgstr ""
+
+#: src/settings.c
+msgid "Skipped version"
+msgstr ""
+
+#: src/settings.c
+msgid "a version not to be told about (set by \"Don't remind me of this version\"); empty = tell about every one"
 msgstr ""
 
 #: src/settings.c

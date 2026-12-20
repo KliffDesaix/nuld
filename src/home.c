@@ -5,6 +5,7 @@
 #include "covers.h"
 #include "ra.h"
 #include "wizard.h"
+#include "selfupd.h"
 
 void text_c(const gfx_font *f, int y, const char *s, unsigned rgb) // centred on the screen
 {
@@ -92,6 +93,53 @@ void panel(int x, int y, int w, int h, int icon, const char *title) // △ / STA
 }
 
 void sel_row(int x, int y, int w, int h) { gfx_rect(x, y, w, h, ROW), gfx_rect(x, y, 3, h, ACID); } // the cursor
+
+// text cut at spaces to lines of at most w pixels; draw 0 only counts them. Lines drawn from y, 30 px apart
+static int wrap(const char *t, int x, int y, int w, int draw)
+{
+	char line[128];
+	int n = 0;
+	while (*t) {
+		int k = 0, cut = 0;
+		for (;;) {
+			int e = k + strcspn(t + k, " "), m = e < (int)sizeof(line) - 1 ? e : (int)sizeof(line) - 1;
+			memcpy(line, t, m), line[m] = 0;
+			if (cut && gfx_text_width(&gfx_font_ui, line) > w) break;
+			cut = e;
+			if (!t[e]) break;
+			k = e + 1;
+		}
+		memcpy(line, t, cut), line[cut] = 0;
+		if (draw) gfx_text(&gfx_font_ui, x, y + n * 30, line, TEXT2);
+		n++, t += cut;
+		while (*t == ' ') t++;
+	}
+	return n;
+}
+
+void update_panel(int row) // the update notice (roadmap v1.4): version, date, size, what's new, three choices
+{
+	static const char *const ch[3] = {N_("Install now"), N_("Later"), N_("Don't remind me of this version")};
+	int l = upd.nnote[lang] ? lang : LANG_EN, x = 270, w = 740, lines = 0;
+	for (int k = 0; k < upd.nnote[l]; k++) lines += wrap(upd.note[l][k], 0, 0, w - 56, 0);
+	if (!lines) lines = 1;
+	int h = 70 + 40 + lines * 30 + upd.nnote[l] * 8 + 24 + 3 * 46 + 30, y = (GFX_H - h) / 2 - 20;
+	char a[128], t[48];
+	snprintf(t, sizeof(t), "NULD %s", upd.version);
+	panel(x, y, w, h, UI_GEAR_18, t);
+	int mb = upd_mb10(), ry = y + 70;
+	snprintf(t, sizeof(t), _("up to %d.%d MB"), mb / 10, mb % 10);
+	snprintf(a, sizeof(a), "%s%s%s", upd.date, *upd.date ? "  ·  " : "", t);
+	gfx_text(&gfx_font_mono, x + 28, ry, a, LABEL);
+	ry += 40;
+	if (!upd.nnote[l]) gfx_text(&gfx_font_ui, x + 28, ry, _("No notes for this version"), DIM), ry += 30;
+	for (int k = 0; k < upd.nnote[l]; k++) ry += 30 * wrap(upd.note[l][k], x + 28, ry, w - 56, 1) + 8; // a gap between notes
+	ry += 24;
+	for (int r = 0; r < 3; r++, ry += 46) {
+		if (r == row) sel_row(x + 12, ry, w - 24, 40);
+		gfx_text(&gfx_font_ui, x + 28, ry + 8, _(ch[r]), r == row ? TEXT : r ? TEXT2 : ACID);
+	}
+}
 
 void value_tag(int xr, int ry, const char *a, int sel, int on, int arrows) // a panel row's value, right-aligned
 {
@@ -357,7 +405,10 @@ void home(int sel, float s, float k, int toast, int opt, const char *overlay, fl
 			tx += pw + 6;
 		}
 	}
-	if (wiz >= 0) {
+	if (upd_row >= 0) {
+		update_panel(upd_row);
+		hint(hint(GFX_W - 64, UI_CIRCLE_14, NULL, _("Close")), UI_CROSS_14, NULL, _("Choose"));
+	} else if (wiz >= 0) {
 		wiz_panel();
 		if (w_done != 2 && w_job < 2) hint(hint(hint(GFX_W - 64, -1, "START", _("Save")), UI_CIRCLE_14, NULL, _("Close")), UI_CROSS_14, NULL, _("Change"));
 	} else if (opt >= 0) {
