@@ -95,7 +95,7 @@ void panel(int x, int y, int w, int h, int icon, const char *title) // △ / STA
 void sel_row(int x, int y, int w, int h) { gfx_rect(x, y, w, h, ROW), gfx_rect(x, y, 3, h, ACID); } // the cursor
 
 // text cut at spaces to lines of at most w pixels; draw 0 only counts them. Lines drawn from y, 30 px apart
-static int wrap(const char *t, int x, int y, int w, int draw)
+static int note_wrap(const char *t, int x, int y, int w, int draw)
 {
 	char line[128];
 	int n = 0;
@@ -121,7 +121,7 @@ void update_panel(int row) // the update notice (roadmap v1.4): version, date, s
 {
 	static const char *const ch[3] = {N_("Install now"), N_("Later"), N_("Don't remind me of this version")};
 	int l = upd.nnote[lang] ? lang : LANG_EN, x = 270, w = 740, lines = 0;
-	for (int k = 0; k < upd.nnote[l]; k++) lines += wrap(upd.note[l][k], 0, 0, w - 56, 0);
+	for (int k = 0; k < upd.nnote[l]; k++) lines += note_wrap(upd.note[l][k], 0, 0, w - 56, 0);
 	if (!lines) lines = 1;
 	int h = 70 + 40 + lines * 30 + upd.nnote[l] * 8 + 24 + 3 * 46 + 30, y = (GFX_H - h) / 2 - 20;
 	char a[128], t[48];
@@ -133,7 +133,7 @@ void update_panel(int row) // the update notice (roadmap v1.4): version, date, s
 	gfx_text(&gfx_font_mono, x + 28, ry, a, LABEL);
 	ry += 40;
 	if (!upd.nnote[l]) gfx_text(&gfx_font_ui, x + 28, ry, _("No notes for this version"), DIM), ry += 30;
-	for (int k = 0; k < upd.nnote[l]; k++) ry += 30 * wrap(upd.note[l][k], x + 28, ry, w - 56, 1) + 8; // a gap between notes
+	for (int k = 0; k < upd.nnote[l]; k++) ry += 30 * note_wrap(upd.note[l][k], x + 28, ry, w - 56, 1) + 8; // a gap between notes
 	ry += 24;
 	for (int r = 0; r < 3; r++, ry += 46) {
 		if (r == row) sel_row(x + 12, ry, w - 24, 40);
