@@ -51,7 +51,7 @@ compartilhado.
   `APPS/`.
 - **Inglês, espanhol ou português (Brasil)** (`config.ini [ui] idioma`), incluindo o menu dentro do jogo e os comentários do arquivo de
   configuração.
-- Aplicativo complementar: [ORBIT Jellyfin](https://github.com/danielnuld/orbit-jellyfin), a sua biblioteca do
+- Aplicativo complementar: [NULD Jellyfin](https://github.com/danielnuld/nuld-jellyfin), a sua biblioteca do
   Jellyfin no PS2.
 
 ## Início rápido

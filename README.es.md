@@ -51,7 +51,7 @@ compartida.
 - **Discos, PS1 y aplicaciones**: inicia el disco de la unidad, juegos de PS1 con POPStarter y homebrew desde `APPS/`.
 - **Inglés, español o portugués (Brasil)** (`config.ini [ui] idioma`), incluidos el menú dentro del juego y los comentarios del archivo de
   configuración.
-- Aplicación complementaria: [ORBIT Jellyfin](https://github.com/danielnuld/orbit-jellyfin), tu biblioteca de
+- Aplicación complementaria: [NULD Jellyfin](https://github.com/danielnuld/nuld-jellyfin), tu biblioteca de
   Jellyfin en la PS2.
 
 ## Inicio rápido
