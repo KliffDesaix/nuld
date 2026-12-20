@@ -20,6 +20,7 @@
 #include "web_srv.h"
 #include "home.h"
 #include "launch.h"
+#include "homeroot.h"
 
 #define WINDOW 600             // frames per measurement (10 s at 60 Hz)
 #define FRAME_US 16667
@@ -30,6 +31,18 @@ static u32 to_us(u32 c) { return (u32)((u64)c * 1000 / 294912); } // 294.912 MHz
 static int cmp(const void *a, const void *b) { return *(const u32 *)a > *(const u32 *)b ? 1 : *(const u32 *)a < *(const u32 *)b ? -1 : 0; }
 
 static volatile int vmc_net_want = -1; // a server game's card for the loader thread (phase 20)
+static home_arg harg;                  // argv[0] as main read it (phase 19); the loader finds the home from it
+static volatile int home_wait;         // loader: started from a memory card and no device has nuld/ yet (D3)
+
+static void home_self(const char *argv0) // loader: this ELF's path and the argv[0] to start it again with (restart_self, NULD.CNF)
+{
+	if (harg.kind == HOME_MC || !*harg.rel) // the ELF is not on the home (a memory card), or its path is unknown
+		snprintf(self_path, sizeof(self_path), "%s", argv0 && strchr(argv0, ':') ? argv0 : "mass0:/launcher.elf");
+	else snprintf(self_path, sizeof(self_path), "%s%.116s", homedev, harg.rel);
+	if (harg.kind == HOME_MC || !*harg.rel) snprintf(self_arg0, sizeof(self_arg0), "%s", self_path);
+	else home_arg0(&harg, homedev, self_arg0, sizeof(self_arg0));
+}
+static const char *argv0; // main's
 
 static u8 loader_stack[0x20000] __attribute__((aligned(16)));
 extern void *_gp;
@@ -39,8 +52,12 @@ static void loader(void *arg) // lower priority than the render thread: runs whi
 	(void)arg;
 	int ok = iop_load();
 	sound = ok ? sound_init() : -1;
-	usb = ok && (src_home(homedev) || (!strcmp(homedev, "mass0:") && usb_wait())); // usb: the home is mounted
-	if (usb) load_config();
+	int htype = SRC_USB; // usb: the home is mounted (phase 19: whatever device it is)
+	while (ok && !(usb = home_find(&harg, homedev, sizeof(homedev), &htype)) && harg.kind == HOME_MC)
+		home_wait = 1, sleep(2); // D3: no NULD without a home; the splash says what is missing until one appears
+	home_wait = 0;
+	if (usb) home_paths(), home_self(argv0), load_config();
+	printf("home: %s (argv[0] %s, kind %d) %s\n", homedev, argv0 ? argv0 : "-", harg.kind, usb ? "up" : "not found");
 	stage = 1; // the splash sound waits for this: the volume is known
 	scan_cards();
 	ee_sema_t sema = { .init_count = 0, .max_count = 1 };
@@ -71,9 +88,10 @@ static void loader(void *arg) // lower priority than the render thread: runs whi
 			free(b);
 			fclose(f);
 		}
-		nsrc = 1, src[0].type = strcmp(homedev, "mass0:") ? SRC_MMCE : SRC_USB, strcpy(src[0].root, homedev); // the home
+		nsrc = 1, src[0].type = htype, src[0].unit = homedev[strlen(homedev) - 2] == '1', strcpy(src[0].root, homedev); // the home
 		udpfs_cat = *set_get(&cfg, "juegos", "servidor") != 0;
-		const char *why = src_init(src_want & ~(1u << src[0].type), set_get(&cfg, "red", "ip"), NDIR, !udpfs_cat);
+		unsigned hbits = htype == SRC_HDD || htype == SRC_HDL ? 1u << SRC_HDD | 1u << SRC_HDL : 1u << htype; // one disk
+		const char *why = src_init(src_want & ~hbits, set_get(&cfg, "red", "ip"), NDIR, !udpfs_cat);
 		if (why && !src_why) src_why = why;
 		covers_dir();
 		load_games();
@@ -132,7 +150,7 @@ static void splash(int t, float fade)
 	char st[64];
 	float goal = stage < 2 ? 0.05f * stage : stage == 3 ? 1 : 0.1f + 0.9f * (total_n ? (float)done_n / total_n : 0);
 	shown += (goal - shown) * 0.08f;
-	if (stage == 0) snprintf(st, sizeof(st), _("Starting USB"));
+	if (stage == 0) snprintf(st, sizeof(st), home_wait ? _("No nuld/ folder on USB, MX4SIO, iLink or HDD: retrying") : _("Starting USB"));
 	else if (stage == 1) snprintf(st, sizeof(st), _("Reading memory cards"));
 	else snprintf(st, sizeof(st), _("Loading games  %02d / %02d"), done_n, total_n);
 	gfx_begin();
@@ -156,10 +174,11 @@ static void splash(int t, float fade)
 
 int main(int argc, char *argv[])
 {
-	if (argc > 0 && !strncmp(argv[0], "mmce", 4)) // "mmce0:/launcher.elf" (#8); a bare "mmce:" = mmce0:
-		snprintf(homedev, sizeof(homedev), "mmce%c:", argv[0][4] == '1' ? '1' : '0');
+	argv0 = argc > 0 ? argv[0] : NULL;
+	home_parse(argv0, &harg); // the loader finds the home (phase 19); its paths are mass0:'s until then
 	home_paths();
-	snprintf(self_path, sizeof(self_path), "%s", argc > 0 && strchr(argv[0], ':') ? argv[0] : "mass0:/launcher.elf");
+	snprintf(self_path, sizeof(self_path), "%s", argc > 0 && strchr(argv[0], ':') ? argv[0] : "mass0:/launcher.elf"); // until the home is found
+	snprintf(self_arg0, sizeof(self_arg0), "%s", self_path);
 	if (!gfx_init()) printf("gfx_init: VRAM pool too small\n");
 	splash_ver = NULD_VERSION + 1; // "1.2"
 	thm = themes[TH_TORRES].pal;

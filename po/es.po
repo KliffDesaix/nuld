@@ -135,6 +135,10 @@ msgid "%-7s not found\n"
 msgstr "%-7s no encontrado\n"
 
 #: src/games.c
+msgid "PS1     need NULD on the USB\n"
+msgstr "PS1     requieren NULD en la USB\n"
+
+#: src/games.c
 msgid "NETWORK Neutrino's (UDPBD / UDPFS), IP %s\n"
 msgstr "RED     de Neutrino (UDPBD / UDPFS), IP %s\n"
 
@@ -345,6 +349,10 @@ msgstr "No se pudo crear la memory card virtual"
 #: src/launch.c
 msgid "ISO name too long for Neutrino: shorten it"
 msgstr "Nombre del ISO demasiado largo para Neutrino: acórtalo"
+
+#: src/launcher.c
+msgid "No nuld/ folder on USB, MX4SIO, iLink or HDD: retrying"
+msgstr "Sin carpeta nuld/ en USB, MX4SIO, iLink ni disco: reintentando"
 
 #: src/launcher.c
 msgid "Starting USB"
