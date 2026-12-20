@@ -225,8 +225,14 @@ static void fit(const gfx_font *f, const char *s, int max_w, char *out, int n) /
 
 static void options_panel(int i, int row) // △ menu: the game's Neutrino options
 {
+	enum { RH = 42, HL = 3 }; // row pitch, help lines kept free at the foot (a fixed height: no jump between rows)
+	static char lines[HL][128];
+	static int n, last_row = -1, last_lang = -1;
 	char a[96];
-	int rows = opt_rows(i), x = 300, y = 130, w = 680, h = rows > 1 ? 70 + 4 * 46 + 34 + 5 * 46 + 16 : 70 + 46 + 16;
+	int rows = opt_rows(i), x = 240, w = 800;
+	if (row != last_row || lang != last_lang) n = wrap(_(opt_help[row]), w - 56, lines, HL), last_row = row, last_lang = lang;
+	int hl = rows > 1 ? HL : n, h = 70 + (rows > 1 ? 9 * RH + 34 : RH) + 8 + 24 + hl * 20;
+	int y = (GFX_H - h) / 2 - 10; // clear of the hints (y 652)
 	fit(&gfx_font_ui, cv[i].title, w - 220, a, sizeof(a));
 	panel(x, y, w, h, UI_GEAR_18, a);
 	gfx_text(&gfx_font_mono, x + w - 24 - gfx_text_width(&gfx_font_mono, cv[i].serial), y + 24, cv[i].serial, TEXT2);
@@ -241,11 +247,15 @@ static void options_panel(int i, int row) // △ menu: the game's Neutrino optio
 		if (r == row) sel_row(x + 12, ry, w - 24, 40);
 		const char *label = r == OPT_FAV ? _("Favorite") : r == OPT_VIDEO ? _("Video") : r == OPT_COMPAT ? _("Video compatibility") :
 		                    r == OPT_MC ? "Memory card" : gc_names(r - OPT_GC);
-		gfx_text(&gfx_font_ui, x + 28, ry + 8, label, r == row ? TEXT : TEXT2);
+		int na = r == OPT_COMPAT && !compat_applies(i); // native video: the row does not apply
+		gfx_text(&gfx_font_ui, x + 28, ry + 8, label, na ? LABEL : r == row ? TEXT : TEXT2);
 		opt_value(i, r, a, sizeof(a));
-		value_tag(x + w - 24, ry, a, r == row, r < OPT_GC || game_gc(i, r - OPT_GC), r < OPT_GC);
-		ry += 46;
+		value_tag(x + w - 24, ry, a, r == row, !na && (r < OPT_GC || game_gc(i, r - OPT_GC)), !na && r < OPT_GC);
+		ry += RH;
 	}
+	int hy = y + h - 20 - hl * 20; // the selected row's help, as the setup panel's
+	gfx_rect(x + 24, hy - 12, w - 48, 1, ROW);
+	for (int k = 0; k < n; k++) gfx_text(&gfx_font_mono, x + 28, hy + k * 20, lines[k], LABEL);
 }
 
 // ○ Logros panel (phase 16): the game's achievements from the client's page, earned first (design: options panel)

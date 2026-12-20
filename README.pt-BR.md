@@ -30,7 +30,7 @@ compartilhado.
   os recursos.
 - **Memory cards virtuais**, um por jogo (ou um compartilhado), criados ao jogar pela primeira vez, no próprio
   dispositivo do jogo.
-- **Opções por jogo** (△): modo de vídeo forçado para 480p ou 1080i, modos de compatibilidade, memory card. Sem 720p:
+- **Opções por jogo** (△): modo de vídeo forçado para 480p ou 1080i, modos de compatibilidade, memory card, cada um explicado na tela. Sem 720p:
   o GS só escala as linhas por números inteiros, então as ~448 linhas de um jogo sairiam achatadas ou cortadas; 1080i é
   o que melhor preenche uma HDTV.
 - **Favoritos**: marque um jogo no painel △ (jogos de PS1 e apps também) e o filtro FAV junta todos.

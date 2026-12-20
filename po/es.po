@@ -51,6 +51,62 @@ msgid "Physical (slot 1)"
 msgstr "Física (ranura 1)"
 
 #: src/config.c
+msgid "Off"
+msgstr "No"
+
+#: src/config.c
+msgid "Type 1"
+msgstr "Tipo 1"
+
+#: src/config.c
+msgid "Type 2"
+msgstr "Tipo 2"
+
+#: src/config.c
+msgid "Type 3"
+msgstr "Tipo 3"
+
+#: src/config.c
+msgid "Only with 480p/1080i"
+msgstr "Solo con 480p/1080i"
+
+#: src/config.c
+msgid "Favourites carry the FAV tag and show in the list's FAV filter."
+msgstr "Los favoritos llevan la etiqueta FAV y salen en el filtro FAV de la lista."
+
+#: src/config.c
+msgid "Default: the one in NULD setup. Native: the game's own mode, as on a CRT. 480p and 1080i: forced, sharper on a modern TV. Black screen or a broken picture? Try another."
+msgstr "Predeterminado: el de la configuración de NULD. Nativo: el modo del propio juego, como en una CRT. 480p y 1080i: forzados, más nítidos en una TV moderna. ¿Pantalla negra o imagen rota? Prueba otro."
+
+#: src/config.c
+msgid "Only with 480p or 1080i. If the picture shakes, flickers or shows only half the lines, try Type 1 (the one OPL uses), then 2 and 3."
+msgstr "Solo con 480p o 1080i. Si la imagen tiembla, parpadea o muestra solo la mitad de las líneas, prueba el Tipo 1 (el que usa OPL), luego el 2 y el 3."
+
+#: src/config.c
+msgid "Per-game virtual: a card file of its own, made on first play. Shared virtual: one card file for all games. Physical: the card in slot 1."
+msgstr "Virtual por juego: un archivo de tarjeta propio, creado al jugar por primera vez. Virtual compartida: un archivo de tarjeta para todos los juegos. Física: la tarjeta de la ranura 1."
+
+#: src/config.c
+msgid "Reads without the real drive's timing. Some games only run well this way from USB (Ratatouille, Spyro); others break. Leave it off unless the game needs it."
+msgstr "Lee sin los tiempos del lector real. Algunos juegos solo van bien así desde USB (Ratatouille, Spyro); otros fallan. Déjalo en No salvo que el juego lo necesite."
+
+#: src/config.c
+msgid "Each disc read finishes before the game goes on. Try it if the game freezes while loading."
+msgstr "Cada lectura del disco termina antes de que el juego siga. Pruébalo si el juego se congela al cargar."
+
+#: src/config.c
+msgid "Takes Neutrino's hooks out while the game runs, for games that freeze with them (the Jak games). It also turns off 480p/1080i and the in-game menu."
+msgstr "Quita los ganchos de Neutrino mientras corre el juego, para juegos que se congelan con ellos (los Jak). También apaga 480p/1080i y el menú dentro del juego."
+
+#: src/config.c
+msgid "Tells the game its disc is dual-layer. Only for the few games that need it (Rock Band 2)."
+msgstr "Le dice al juego que su disco es de doble capa. Solo para los pocos juegos que lo necesitan (Rock Band 2)."
+
+#: src/config.c
+msgid "Adds a safety margin to each IOP memory block, for games that write past their buffers and crash or freeze (Treasure Planet)."
+msgstr "Añade un margen de seguridad a cada bloque de memoria del IOP, para juegos que escriben fuera de sus búferes y se cuelgan o se congelan (Treasure Planet)."
+
+#: src/config.c
 msgid "; NULD - per-game options (triangle menu)\n; video = nativo | 480p | 1080i, compat = 1-3, gc = Neutrino modes (0 2 3 5 7),\n; mc = juego | compartida | fisica, favorito = si (PS1 games and apps too, by title)\n"
 msgstr "; NULD - opciones por juego (menú de triángulo)\n; video = nativo | 480p | 1080i, compat = 1-3, gc = modos de Neutrino (0 2 3 5 7),\n; mc = juego | compartida | fisica, favorito = si (también juegos de PS1 y apps, por título)\n"
 

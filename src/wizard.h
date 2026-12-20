@@ -14,6 +14,7 @@ void wiz_open_old(void); // on the SYSTEM tab's old-copy row (a moved home, at b
 void wiz_job(void);
 void wiz_input(unsigned pressed, unsigned rep); // rep: the held direction repeating this frame (no edge sound)
 void wiz_panel(void);
+int wrap(const char *t, int w, char lines[][128], int max); // word wrap in the mono font; the number of lines
 extern volatile int cfg_write_req; // set it (then SignalSema(icon_sema)): the icon thread writes config.ini from cfg
 // the web config (web_srv.c), render thread: its tab is open; a change from the phone (into cfg at once)
 int wiz_web(void);
