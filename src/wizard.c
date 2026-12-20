@@ -282,7 +282,7 @@ static void wiz_chips(int x, int ry, int sel, unsigned mask) // the sources row'
 	}
 }
 
-static int wrap(const char *t, int w, char lines[][128], int max) // greedy word wrap in the mono font; lines made
+int wrap(const char *t, int w, char lines[][128], int max) // greedy word wrap in the mono font; lines made
 {
 	int n = 0;
 	char word[128];
