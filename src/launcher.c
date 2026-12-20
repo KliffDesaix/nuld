@@ -21,6 +21,7 @@
 #include "home.h"
 #include "launch.h"
 #include "homeroot.h"
+#include "homemove.h"
 
 #define WINDOW 600             // frames per measurement (10 s at 60 Hz)
 #define FRAME_US 16667
@@ -56,7 +57,7 @@ static void loader(void *arg) // lower priority than the render thread: runs whi
 	while (ok && !(usb = home_find(&harg, homedev, sizeof(homedev), &htype)) && harg.kind == HOME_MC)
 		home_wait = 1, sleep(2); // D3: no NULD without a home; the splash says what is missing until one appears
 	home_wait = 0;
-	if (usb) home_paths(), home_self(argv0), load_config();
+	if (usb) home_paths(), home_self(argv0), load_config(), hm_boot(htype);
 	printf("home: %s (argv[0] %s, kind %d) %s\n", homedev, argv0 ? argv0 : "-", harg.kind, usb ? "up" : "not found");
 	stage = 1; // the splash sound waits for this: the volume is known
 	scan_cards();
@@ -263,6 +264,8 @@ int main(int argc, char *argv[])
 		static int ra_told; // phase 16: once per boot
 		if (ra_down && !ra_told) ra_told = 1, toast = 240, toast_msg = ra_down == 1 ? _("Achievements: no network") : _("Achievements: no server");
 		if (w_first && usb && booted) wiz_open(), w_first = 0, play(S_PANEL, 70); // first boot (#15)
+		static int old_told; // a moved home: the old copy is offered for deleting, once per boot until decided
+		if (!old_told && hm_old_m >= 0 && usb && booted && wiz < 0) old_told = 1, wiz_open_old(), play(S_PANEL, 70);
 		if (wiz >= 0) { // setup wizard owns the pad until ○ / Save (#15)
 			if (w_done == 2) { // saved: NULD starts again only if the sources or the network changed
 				int c = !strcasecmp(set_get(&cfg, "video", "pantalla"), "480i"); // the menu screen applies at once

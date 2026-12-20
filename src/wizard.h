@@ -10,6 +10,7 @@ extern char w_sum[UPD_MAXF + 2][100];
 extern int w_nsum;
 extern int w_restart, w_quiet;
 void wiz_open(void);
+void wiz_open_old(void); // on the SYSTEM tab's old-copy row (a moved home, at boot)
 void wiz_job(void);
 void wiz_input(unsigned pressed, unsigned rep); // rep: the held direction repeating this frame (no edge sound)
 void wiz_panel(void);

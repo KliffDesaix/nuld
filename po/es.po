@@ -282,6 +282,102 @@ msgstr "PORTADAS: LA RED LA USAN LOS JUEGOS (UDP)"
 msgid "COVERS: NETWORK ERROR (%d)"
 msgstr "PORTADAS: ERROR DE RED (%d)"
 
+#: src/homemove_io.c
+msgid "Cannot read %s"
+msgstr "No se puede leer %s"
+
+#: src/homemove_io.c
+msgid "Cannot read"
+msgstr "No se puede leer"
+
+#: src/homemove_io.c
+msgid "Cannot write"
+msgstr "No se puede escribir"
+
+#: src/homemove_io.c
+msgid "Write failed (full?)"
+msgstr "Falló la escritura (¿lleno?)"
+
+#: src/homemove_io.c
+msgid "Copy differs"
+msgstr "La copia no coincide"
+
+#: src/homemove_io.c
+msgid "Move its .bak away, then retry"
+msgstr "Aparta su .bak y reintenta"
+
+#: src/homemove_io.c
+msgid "NULD is already on %s"
+msgstr "NULD ya está en %s"
+
+#: src/homemove_io.c
+msgid "MX4SIO and MMCE do not go together"
+msgstr "MX4SIO y MMCE no van juntos"
+
+#: src/homemove_io.c
+msgid "Could not load the %s driver"
+msgstr "No se pudo cargar el driver de %s"
+
+#: src/homemove_io.c
+msgid "%s not found (FAT32 or exFAT)"
+msgstr "%s no encontrado (FAT32 o exFAT)"
+
+#: src/homemove_io.c
+msgid "Not enough memory"
+msgstr "No hay memoria suficiente"
+
+#: src/homemove_io.c
+msgid "To copy: %d files, %d MB"
+msgstr "Por copiar: %d archivos, %d MB"
+
+#: src/homemove_io.c
+msgid "Free space needed on %s: %d MB"
+msgstr "Espacio libre necesario en %s: %d MB"
+
+#: src/homemove_io.c
+msgid "Not enough room on %s: %d MB needed"
+msgstr "No cabe en %s: hacen falta %d MB"
+
+#: src/homemove_io.c
+msgid "Nothing was left on %s"
+msgstr "No se dejó nada en %s"
+
+#: src/homemove_io.c
+msgid "Stopped. NULD stays on %s as it was"
+msgstr "Detenido. NULD sigue en %s como estaba"
+
+#: src/homemove_io.c
+msgid "Copied and checked: %d files (%d were there)"
+msgstr "Copiados y comprobados: %d archivos (%d ya estaban)"
+
+#: src/homemove_io.c
+msgid "%d saves that differed kept as .bak on %s"
+msgstr "%d partidas distintas guardadas como .bak en %s"
+
+#: src/homemove_io.c
+msgid "ERROR writing BOOT/NULD.CNF: NULD stays on %s"
+msgstr "ERROR al escribir BOOT/NULD.CNF: NULD sigue en %s"
+
+#: src/homemove_io.c
+msgid "No memory card: start %s yourself"
+msgstr "Sin memory card: arranca %s a mano"
+
+#: src/homemove_io.c
+msgid "The copy on %s is kept"
+msgstr "La copia en %s se conserva"
+
+#: src/homemove_io.c
+msgid "Some files on %s could not be deleted"
+msgstr "Algunos archivos de %s no se pudieron borrar"
+
+#: src/homemove_io.c
+msgid "NULD's copy on %s deleted"
+msgstr "Copia de NULD en %s borrada"
+
+#: src/homemove_io.c
+msgid "VMC/ stays: the saves of the games on %s"
+msgstr "VMC/ se queda: las partidas de los juegos de %s"
+
 #: src/launch.c
 msgid "Neutrino missing: copy it to the neutrino/ folder"
 msgstr "Falta Neutrino: cópialo a la carpeta neutrino/"
@@ -779,6 +875,14 @@ msgid "Cross"
 msgstr "X"
 
 #: src/wizard.c
+msgid "where NULD lives (launcher.elf, nuld/). Choose another medium and press X: NULD, its settings,\ncovers, Neutrino, APPS and the games' saves (VMC/) are copied there and checked, BOOT/NULD.CNF on the\nmemory card points to it and NULD starts again from there. Nothing is deleted. POPS (PS1 games) stays\non the USB: POPStarter only reads it there"
+msgstr "dónde vive NULD (launcher.elf, nuld/). Elige otro medio y pulsa X: NULD, su configuración, portadas,\nNeutrino, APPS y las partidas de los juegos (VMC/) se copian allí y se comprueban, BOOT/NULD.CNF de la\nmemory card apunta allí y NULD arranca de nuevo desde allí. No se borra nada. POPS (juegos de PS1) se\nqueda en la USB: POPStarter solo la lee allí"
+
+#: src/wizard.c
+msgid "NULD now runs from here and its old copy is still there. Keep it, or choose Delete and press X\ntwice: launcher.elf, nuld/, neutrino/, covers/ and APPS/ go; VMC/ stays (the saves of the games there)"
+msgstr "NULD ya arranca desde aquí y su copia anterior sigue allí. Consérvala, o elige Borrar y pulsa X\ndos veces: se van launcher.elf, nuld/, neutrino/, covers/ y APPS/; VMC/ se queda (las partidas de esos juegos)"
+
+#: src/wizard.c
 msgid "saved"
 msgstr "guardado"
 
@@ -823,6 +927,22 @@ msgid "Update NULD to %s"
 msgstr "Actualizar NULD a %s"
 
 #: src/wizard.c
+msgid "%s - X: copy NULD there"
+msgstr "%s - X: copiar NULD allí"
+
+#: src/wizard.c
+msgid "X again: delete"
+msgstr "X otra vez: borrar"
+
+#: src/wizard.c
+msgid "Delete"
+msgstr "Borrar"
+
+#: src/wizard.c
+msgid "Keep"
+msgstr "Conservar"
+
+#: src/wizard.c
 msgid "Settings from your phone or PC"
 msgstr "Ajustes desde el móvil o el PC"
 
@@ -855,8 +975,28 @@ msgid "X: close"
 msgstr "X: cerrar"
 
 #: src/wizard.c
+msgid "Checking %s..."
+msgstr "Comprobando %s..."
+
+#: src/wizard.c
+msgid "Copying"
+msgstr "Copiando"
+
+#: src/wizard.c
+msgid "Deleting"
+msgstr "Borrando"
+
+#: src/wizard.c
+msgid "Old copy on %s"
+msgstr "Copia anterior en %s"
+
+#: src/wizard.c
 msgid "Boot stub on"
 msgstr "Arrancador en"
+
+#: src/wizard.c
+msgid "NULD on"
+msgstr "NULD en"
 
 #: src/wizard.c
 msgid "Version"
