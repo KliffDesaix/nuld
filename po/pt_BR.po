@@ -251,7 +251,7 @@ msgid "Video compatibility"
 msgstr "Compatibilidade de vídeo"
 
 #: src/home.c
-msgid "Couldn't load the list: turn on OPEN TO THE NETWORK in the xeRAbora client"
+msgid "Couldn't load the list: the xeRAbora client must be open to the network"
 msgstr "Não foi possível ler a lista: a página do cliente no nuld deve estar aberta para a rede"
 
 #: src/home.c
@@ -667,7 +667,7 @@ msgid "download ERROR"
 msgstr "ERRO no download"
 
 #: src/selfupd.c
-msgid "ERROR: bad checksum"
+msgid "ERROR: verify failed"
 msgstr "ERRO: não confere"
 
 #: src/selfupd.c
@@ -719,7 +719,7 @@ msgid "PS2 logo"
 msgstr "Logo do PS2"
 
 #: src/settings.c
-msgid "Show the PS2 logo before each game, like a real disc (adds a few seconds). Games from another\nregion (PAL on NTSC or vice versa) may not boot this way, so leave it off for those"
+msgid "si = show the PS2 logo before each game, like a real disc (adds a few seconds). Games from another\nregion (PAL on NTSC or vice versa) may not boot this way, so keep it at no for those"
 msgstr "si = o logo do PlayStation 2 antes de cada jogo, como com um disco (alguns segundos a mais). Um jogo de outra\nregião que o console (PAL em NTSC ou o contrário) pode não iniciar assim: deixe em no"
 
 #: src/settings.c
@@ -727,7 +727,7 @@ msgid "Memory card"
 msgstr "Memory card"
 
 #: src/settings.c
-msgid "Memory card for PS2 games. Per-game virtual (juego): one card file per game,\nVMC/<serial>.bin on the game's drive, created on first play. Shared virtual (compartida): one card\nfile for all games. Physical (fisica): the card in slot 1. Change it per game with triangle. HD Loader\ngames always use the real card."
+msgid "Memory card for PS2 games. Per-game virtual (juego): one card file per game,\nVMC/<serial>.bin on the game's drive, created on first play. Shared virtual (compartida): one card\nfile for all games (VMC/NULD.bin). Physical (fisica): the card in slot 1. Change it per game with triangle.\nHD Loader games always use the real card; an MMCE switches to the game's own card."
 msgstr "memory card dos jogos de PS2: juego = um virtual por jogo (VMC/<serial>.bin no mesmo\ndispositivo, criado ao jogar), compartida = um virtual para todos (VMC/NULD.bin), fisica = o do slot 1.\nCada jogo pode mudar com triângulo. O HD Loader só aceita o físico; um MMCE muda sozinho para o do jogo."
 
 #: src/settings.c
@@ -759,7 +759,7 @@ msgid "IP address"
 msgstr "Endereço IP"
 
 #: src/settings.c
-msgid "dhcp, or a static IP with the netmask, gateway and DNS below. DNS can be set with dhcp too (e.g. 1.1.1.1)"
+msgid "dhcp, or a static IP with its mascara (netmask), puerta (gateway) and dns. dns also works with dhcp (e.g. 1.1.1.1)"
 msgstr "ip = dhcp, ou um IP fixo com sua mascara (máscara), puerta (gateway) e dns; dns também vale com dhcp (ex. 1.1.1.1)"
 
 #: src/settings.c
@@ -775,7 +775,7 @@ msgid "Download covers"
 msgstr "Baixar capas"
 
 #: src/settings.c
-msgid "Download missing covers from the internet (github xlenore/ps2-covers). Needs the network cable"
+msgid "si = download missing covers from the internet (github xlenore/ps2-covers). Needs the network cable"
 msgstr "si = baixar da internet (github xlenore/ps2-covers) as capas que faltam, com o cabo de rede conectado"
 
 #: src/settings.c
@@ -791,7 +791,7 @@ msgid "Check for updates"
 msgstr "Procurar atualizações"
 
 #: src/settings.c
-msgid "Check for a new NULD version at boot (needs the network cable). Press START to install it"
+msgid "si = check for a new NULD version at boot (needs the network cable). Press START to install it"
 msgstr "si = ao iniciar, com o cabo de rede, ver se há uma versão nova do NULD (instala-se com START)"
 
 #: src/settings.c
@@ -799,11 +799,11 @@ msgid "Skipped version"
 msgstr "Versão ignorada"
 
 #: src/settings.c
-msgid "Version you won't be reminded about (set by \"Don't remind me of this version\"); empty = none"
+msgid "Version you won't be reminded about (set by \"Don't remind me of this version\"); empty = remind me of every version"
 msgstr "uma versão da qual não avisar (definida por \"Não avisar desta versão\"); vazio = avisar de todas"
 
 #: src/settings.c
-msgid "Ask the xeRAbora client on your network whether a game has RetroAchievements (needs the\nnetwork cable). Off = no achievements"
+msgid "si = ask the xeRAbora client on your network whether a game has RetroAchievements (needs the\nnetwork cable). no = no achievements"
 msgstr "RetroAchievements: si = perguntar ao cliente xeRAbora da casa se o jogo tem conquistas (com o cabo\nde rede conectado), no = sem conquistas"
 
 #: src/settings.c
@@ -819,7 +819,7 @@ msgid "Server"
 msgstr "Servidor"
 
 #: src/settings.c
-msgid "Your Jellyfin server for movies (http://IP:8096), plus user name and password.\nLeave empty to disable Jellyfin"
+msgid "Your Jellyfin server for movies (http://IP:8096), with its usuario (user name) and clave (password).\nLeave empty to disable Jellyfin"
 msgstr "servidor Jellyfin da casa para ver filmes (http://IP:8096), com seu usuario (usuário) e clave (senha);\nvazio = sem Jellyfin"
 
 #: src/settings.c
@@ -843,7 +843,7 @@ msgid "In-game menu"
 msgstr "Menu no jogo"
 
 #: src/settings.c
-msgid "In-game button combos (NULD's Neutrino): the menu combo pauses the game and opens a menu;\nrestart and power off act immediately. Restart reboots the console, and FMCB starts NULD again if\nits autoboot points to mc?:/BOOT/NULD.ELF (NULD sets this up).\nButtons: L1 L2 R1 R2 L3 R3 START SELECT ARRIBA ABAJO IZQUIERDA DERECHA TRIANGULO CIRCULO X CUADRADO\n(up down left right triangle circle x square), joined with +; empty = off"
+msgid "In-game button combos (NULD's Neutrino): the menu combo pauses the game and opens a menu;\nreiniciar (restart) and apagar (power off) act immediately. Restart reboots the console, and FMCB starts NULD again if\nits autoboot points to mc?:/BOOT/NULD.ELF (NULD sets this up).\nButtons: L1 L2 R1 R2 L3 R3 START SELECT ARRIBA ABAJO IZQUIERDA DERECHA TRIANGULO CIRCULO X CUADRADO\n(up down left right triangle circle x square), joined with +; empty = off"
 msgstr "de dentro de um jogo (Neutrino do NULD): menu abre o menu sobre o jogo pausado; reiniciar e apagar\n(desligar) agem na hora. Reiniciar inicia o console como ao ligá-lo: o FMCB abre o NULD de novo se a sua\ninicialização automática aponta para mc?:/BOOT/NULD.ELF (o launcher a instala).\nbotões: L1 L2 R1 R2 L3 R3 START SELECT ARRIBA ABAJO IZQUIERDA DERECHA TRIANGULO CIRCULO X CUADRADO\n(cima baixo esquerda direita triângulo círculo x quadrado), unidos com +; vazio = desativado"
 
 #: src/settings.c
@@ -855,7 +855,7 @@ msgid "In-game power off"
 msgstr "Desligar do jogo"
 
 #: src/settings.c
-msgid "settings, loaded at startup"
+msgid "configuration, read at boot"
 msgstr "configuração, lida ao iniciar"
 
 #: src/sources.c
@@ -1087,7 +1087,7 @@ msgid "Old copy on %s"
 msgstr "Cópia antiga em %s"
 
 #: src/wizard.c
-msgid "Launcher on"
+msgid "Card boot on"
 msgstr "Inicializador em"
 
 #: src/wizard.c

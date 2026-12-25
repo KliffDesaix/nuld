@@ -278,7 +278,7 @@ static void ach_panel(int i, int row)
 	panel(x, y, w, h, UI_TROPHY_18, a);
 	gfx_text(&gfx_font_mono, x + w - 24 - gfx_text_width(&gfx_font_mono, b), y + 24, b, ACID);
 	if (!ready) {
-		const char *m = ra_list_for == i && ra_list_st < 0 ? _("Couldn't load the list: turn on OPEN TO THE NETWORK in the xeRAbora client") : _("Loading achievements...");
+		const char *m = ra_list_for == i && ra_list_st < 0 ? _("Couldn't load the list: the xeRAbora client must be open to the network") : _("Loading achievements...");
 		gfx_text(&gfx_font_ui, x + (w - gfx_text_width(&gfx_font_ui, m)) / 2, y + h / 2 - 10, m, TEXT2);
 		return;
 	}

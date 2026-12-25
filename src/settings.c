@@ -23,13 +23,13 @@ const setting settings[] = {
 	   "achievements. Leave empty to use any UDPFS server (needs a static IP under NETWORK; no online\n"
 	   "covers or achievements)")},
 	{"juegos", "logo", "no", "si|no", SET_DISPLAY, {NULL}, N_("PS2 logo"),
-	 N_("Show the PS2 logo before each game, like a real disc (adds a few seconds). Games from another\n"
-	   "region (PAL on NTSC or vice versa) may not boot this way, so leave it off for those")},
+	 N_("si = show the PS2 logo before each game, like a real disc (adds a few seconds). Games from another\n"
+	   "region (PAL on NTSC or vice versa) may not boot this way, so keep it at no for those")},
 	{"memorycard", "modo", "juego", "juego|compartida|fisica", SET_CARDS, {NULL}, N_("Memory card"),
 	 N_("Memory card for PS2 games. Per-game virtual (juego): one card file per game,\n"
 	   "VMC/<serial>.bin on the game's drive, created on first play. Shared virtual (compartida): one card\n"
-	   "file for all games. Physical (fisica): the card in slot 1. Change it per game with triangle. HD Loader\n"
-	   "games always use the real card.")},
+	   "file for all games (VMC/NULD.bin). Physical (fisica): the card in slot 1. Change it per game with triangle.\n"
+	   "HD Loader games always use the real card; an MMCE switches to the game's own card.")},
 	{"video", "modo", "480p", "nativo|480p|1080i", SET_DISPLAY, {NULL}, N_("Game video"),
 	 N_("Game video mode: native (nativo), 480p or 1080i. Change it per game with triangle.")},
 	{"video", "pantalla", "720p", "720p|480i", SET_DISPLAY, {NULL}, N_("Menu video"),
@@ -38,7 +38,7 @@ const setting settings[] = {
 	{"sonido", "volumen", "100", "0-100", SET_DISPLAY, {NULL}, N_("Volume"),
 	 N_("Menu sound volume (0-100)")},
 	{"red", "ip", "dhcp", NULL, SET_NETWORK, {NULL}, N_("IP address"),
-	 N_("dhcp, or a static IP with the netmask, gateway and DNS below. DNS can be set with dhcp too (e.g. 1.1.1.1)")},
+	 N_("dhcp, or a static IP with its mascara (netmask), puerta (gateway) and dns. dns also works with dhcp (e.g. 1.1.1.1)")},
 	{"red", "mascara", "255.255.255.0", NULL, SET_NETWORK, {NULL}, N_("Netmask"),
 	 NULL},
 	{"red", "puerta", "", NULL, SET_NETWORK, {NULL}, N_("Gateway"),
@@ -46,22 +46,22 @@ const setting settings[] = {
 	{"red", "dns", "", NULL, SET_NETWORK, {NULL}, "DNS",
 	 NULL},
 	{"portadas", "descargar", "si", "si|no", SET_GAMES, {NULL}, N_("Download covers"),
-	 N_("Download missing covers from the internet (github xlenore/ps2-covers). Needs the network cable")},
+	 N_("si = download missing covers from the internet (github xlenore/ps2-covers). Needs the network cable")},
 	{"portadas", "carpeta", "usb", "usb|hdd|mx4sio|ilink|mmce|udpbd", SET_GAMES, {NULL}, N_("Covers in"),
 	 N_("Where to store covers: usb, or a game source with its own drive (hdd, mx4sio, ilink, mmce, udpbd;\n"
 	   "they load faster from an internal drive). Falls back to USB if unavailable. Existing covers aren't\n"
 	   "moved: copy the covers folder yourself, or they'll be downloaded again")},
 	{"actualizaciones", "buscar", "si", "si|no", SET_UPDATES, {NULL}, N_("Check for updates"),
-	 N_("Check for a new NULD version at boot (needs the network cable). Press START to install it")},
+	 N_("si = check for a new NULD version at boot (needs the network cable). Press START to install it")},
 	{"actualizaciones", "omitir", "", NULL, SET_UPDATES, {NULL}, N_("Skipped version"),
-	 N_("Version you won't be reminded about (set by \"Don't remind me of this version\"); empty = none")},
+	 N_("Version you won't be reminded about (set by \"Don't remind me of this version\"); empty = remind me of every version")},
 	{"logros", "activos", "si", "si|no", SET_ACH, {NULL}, "RetroAchievements",
-	 N_("Ask the xeRAbora client on your network whether a game has RetroAchievements (needs the\n"
-	   "network cable). Off = no achievements")},
+	 N_("si = ask the xeRAbora client on your network whether a game has RetroAchievements (needs the\n"
+	   "network cable). no = no achievements")},
 	{"logros", "servidor", "", NULL, SET_ACH, {NULL}, N_("Achievements client"),
 	 N_("xeRAbora client IP; empty = search the network")},
 	{"jellyfin", "servidor", "", NULL, SET_JELLYFIN, {NULL}, N_("Server"),
-	 N_("Your Jellyfin server for movies (http://IP:8096), plus user name and password.\n"
+	 N_("Your Jellyfin server for movies (http://IP:8096), with its usuario (user name) and clave (password).\n"
 	   "Leave empty to disable Jellyfin")},
 	{"jellyfin", "usuario", "", NULL, SET_JELLYFIN, {NULL}, N_("User"),
 	 NULL},
@@ -72,7 +72,7 @@ const setting settings[] = {
 	   "Press square during playback to switch tracks")},
 	{"igr", "menu", "L1+L2+R1+R2+START+SELECT", NULL, SET_GAMES, {NULL}, N_("In-game menu"),
 	 N_("In-game button combos (NULD's Neutrino): the menu combo pauses the game and opens a menu;\n"
-	   "restart and power off act immediately. Restart reboots the console, and FMCB starts NULD again if\n"
+	   "reiniciar (restart) and apagar (power off) act immediately. Restart reboots the console, and FMCB starts NULD again if\n"
 	   "its autoboot points to mc?:/BOOT/NULD.ELF (NULD sets this up).\n"
 	   "Buttons: L1 L2 R1 R2 L3 R3 START SELECT ARRIBA ABAJO IZQUIERDA DERECHA TRIANGULO CIRCULO X CUADRADO\n"
 	   "(up down left right triangle circle x square), joined with +; empty = off")},
@@ -100,7 +100,7 @@ int config_text(int l, char *out, int max)
 {
 	int k = 0;
 #define PUT(...) do { int m_ = snprintf(out + k, max - k, __VA_ARGS__); if (m_ < 0 || m_ >= max - k) return -1; k += m_; } while (0)
-	PUT("; NULD - %s\n", tr_in(l, N_("settings, loaded at startup"))); // load_config tells the language by this line
+	PUT("; NULD - %s\n", tr_in(l, N_("configuration, read at boot"))); // load_config tells the language by this line
 	for (int i = 0; i < settings_n; i++) {
 		const setting *s = &settings[i];
 		if (!i || strcmp(s->sec, settings[i - 1].sec)) PUT("\n[%s]\n", s->sec);

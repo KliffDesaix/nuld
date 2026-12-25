@@ -77,7 +77,7 @@ void update_install(void) // icon thread: every file that differs, downloaded an
 		else ok = 0;
 		todo[k] = ok;
 		snprintf(w_sum[k], 100, "%s: %s", f->dest, ok ? _("download verified") :
-		         st != 200 ? _("download ERROR") : _("ERROR: bad checksum"));
+		         st != 200 ? _("download ERROR") : _("ERROR: verify failed"));
 	}
 	for (int k = 0; k < upd.n; k++) { // all or nothing: the swap only once every file is in
 		if (!todo[k]) continue;

@@ -467,7 +467,7 @@ void wiz_panel(void) // design: the claude.ai canvas of roadmap v1.5-1 (TV board
 		}
 		char ol[48];
 		if (k == R_OLD) snprintf(ol, sizeof(ol), _("Old copy on %s"), hm_old_m >= 0 ? hm_label[hm_old_m] : "-");
-		const char *lab = s ? _(s->label) : k == R_CARD ? _("Launcher on") : k == R_FMCB ? "FreeMcBoot" : k == R_HOME ? _("NULD on") :
+		const char *lab = s ? _(s->label) : k == R_CARD ? _("Card boot on") : k == R_FMCB ? "FreeMcBoot" : k == R_HOME ? _("NULD on") :
 		                  k == R_OLD ? ol : _("Version");
 		gfx_text(&gfx_font_ui, x + 28, ry + 8, lab, r == wiz ? TEXT : TEXT2);
 		if (s && s->vals && strchr(s->vals, ',')) { wiz_chips(x + w - 24, ry, r == wiz, src_mask(w_get(s))); continue; }
